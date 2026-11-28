@@ -1,0 +1,172 @@
+/* "Paper" style: the site set like a two-column REVTeX preprint.
+   Active when <html data-style="paper">; the toggle in the header switches to data-style="web". */
+
+@font-face {
+  font-family: 'CMU Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cmu/cmu-serif-500-roman.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'CMU Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cmu/cmu-serif-500-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'CMU Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/cmu/cmu-serif-700-roman.woff2') format('woff2');
+}
+
+/* Each view only shows in its own style. */
+html[data-style='paper'] .web-only,
+html[data-style='web'] .paper-only { display: none !important; }
+
+html[data-style='paper'] {
+  --serif: 'CMU Serif', 'Latin Modern Roman', 'Computer Modern', Georgia, serif;
+  --desk: #e8e7e3;
+  --sheet: #ffffff;
+  --fg: #111;
+  --link: #1d3f8a; /* hyperref's link blue */
+}
+@media (prefers-color-scheme: dark) {
+  html[data-style='paper'] {
+    --desk: #0f0f0e;
+    --sheet: #1b1b1a;
+    --fg: #e4e2dc;
+    --link: #93b6df;
+  }
+}
+
+html[data-style='paper'] body { background: var(--desk); font-size: 1.0625rem; line-height: 1.45; }
+html[data-style='paper'] p { text-align: justify; hyphens: auto; }
+
+/* --- the sheet --- */
+.sheet {
+  position: relative;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 4.5rem 4.25rem 3rem;
+  background: var(--sheet);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 8px 30px rgb(0 0 0 / 0.06);
+}
+.sheet .page-number { text-align: center; margin-top: 2.5rem; font-variant-numeric: lining-nums; }
+
+/* The vertical identifier arXiv prints in the left margin of every preprint. */
+.margin-stamp {
+  position: absolute;
+  left: 1.6rem;
+  top: 5rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  color: #9a9a9a;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* --- title block (centred, single column) --- */
+.front { text-align: center; max-width: 40rem; margin: 0 auto; }
+.front .paper-title { font-size: 1.32rem; font-weight: 700; line-height: 1.3; margin: 0 0 1.1rem; }
+html[data-style='paper'] .front p { text-align: center; }
+.front .authors { margin: 0; }
+.nowrap { white-space: nowrap; }
+.front .affiliation { font-style: italic; margin: 0.3rem 0 0; font-size: 0.94em; text-align: center; }
+.front .dated { margin: 0.5rem 0 0; font-size: 0.94em; text-align: center; }
+.abstract { max-width: 34rem; margin: 1.6rem auto 0; font-size: 0.94em; }
+.abstract p { text-indent: 1.2em; margin: 0; }
+.abstract .keywords { text-indent: 0; margin-top: 0.6rem; }
+
+/* Links as hyperref's colorlinks: coloured, not underlined. */
+.sheet a { text-decoration: none; }
+.sheet a:hover { text-decoration: underline; }
+
+/* --- two-column body --- */
+.columns {
+  column-count: 2;
+  column-gap: 2.2rem;
+  margin-top: 2.2rem;
+  font-size: 0.97em;
+  counter-reset: section;
+}
+.columns p { margin: 0; text-indent: 1.2em; }
+.columns h2 + p, .columns h2 + div p:first-child, .columns .noindent { text-indent: 0; }
+
+/* REVTeX section heads: centred, bold small caps, roman numerals. */
+.columns h2 {
+  counter-increment: section;
+  text-align: center;
+  font-size: 0.94em;
+  font-weight: 700;
+  font-variant-caps: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 1.4rem 0 0.6rem;
+  break-after: avoid;
+}
+.columns h2::before { content: counter(section, upper-roman) '. '; }
+.columns h2.unnumbered { counter-increment: none; }
+.columns h2.unnumbered::before { content: none; }
+
+/* Prose imported from Markdown */
+.columns .prose p + p { text-indent: 1.2em; }
+
+/* Display equations with right-aligned numbers */
+.equation { display: flex; align-items: center; margin: 0.7rem 0; break-inside: avoid; }
+.equation .math { flex: 1; min-width: 0; text-align: center; overflow-x: auto; overflow-y: hidden; }
+.equation .math .katex-display { margin: 0; }
+.equation .number { padding-left: 0.5rem; }
+.katex { font-size: 1.05em; }
+
+/* Booktabs-style table with the caption above, as in Phys. Rev. */
+.table { margin: 1rem 0; break-inside: avoid; }
+.table .caption { font-size: 0.9em; text-align: justify; margin-bottom: 0.4rem; text-indent: 0; }
+.table .caption .label { font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
+.table table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.table thead tr { border-top: 1.2px solid currentColor; border-bottom: 0.6px solid currentColor; }
+.table tbody tr:last-child { border-bottom: 1.2px solid currentColor; }
+.table th { font-weight: 400; text-align: left; padding: 0.25rem 0.4rem; }
+.table td { vertical-align: top; padding: 0.2rem 0.4rem; }
+.table td:first-child { white-space: nowrap; }
+
+/* References: [n] hanging labels, smaller type */
+.references { list-style: none; padding: 0; margin: 0; font-size: 0.88em; counter-reset: ref; }
+.references li { position: relative; padding-left: 2em; margin-bottom: 0.35rem; text-align: left; }
+.references li::before { counter-increment: ref; content: '[' counter(ref) ']'; position: absolute; left: 0; }
+.cite { white-space: nowrap; }
+
+/* Footnote for the corresponding author */
+.footnote { font-size: 0.85em; margin-top: 0.8rem; }
+.footnote::before { content: ''; display: block; width: 40%; border-top: 0.6px solid currentColor; margin-bottom: 0.3rem; }
+.footnote p { text-indent: 0; }
+
+/* Other pages in paper style: same type, numbered-looking heads, on a sheet */
+html[data-style='paper'] main.container:not(.paper-main) {
+  background: var(--sheet);
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+/* --- narrow screens: one column, no desk --- */
+@media (max-width: 52rem) {
+  .sheet { padding: 2rem 1.25rem; box-shadow: none; }
+  .margin-stamp { display: none; }
+  .front .paper-title br { display: none; }
+  .columns { column-count: 1; }
+  .equation .katex-display > .katex { font-size: 0.92em; }
+  html[data-style='paper'] body { background: var(--sheet); }
+  html[data-style='paper'] main.container:not(.paper-main) { box-shadow: none; }
+}
+
+@media print {
+  .sheet { box-shadow: none; padding: 0; max-width: none; }
+  html[data-style='paper'] body { background: #fff; }
+}

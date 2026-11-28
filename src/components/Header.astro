@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import StyleToggle from './StyleToggle.astro';
 
 const nav = [
   { href: '/', label: 'About' },
@@ -27,6 +28,7 @@ const isHome = path === '/';
         ))
       }
     </ul>
+    <StyleToggle />
   </nav>
 </header>
 
@@ -41,6 +43,7 @@ const isHome = path === '/';
     padding-bottom: 3rem;
   }
   .site-name { color: var(--fg); text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; }
   ul { display: flex; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
   nav a {
     color: var(--muted);

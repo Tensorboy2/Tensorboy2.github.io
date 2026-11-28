@@ -1,0 +1,40 @@
+---
+// Switches between the two-column "paper" style and the plain web style.
+// The choice is remembered per browser; the initial value is applied in Base.astro before first paint.
+---
+
+<button type="button" class="style-toggle" data-style-toggle>
+  <span class="paper-only">Web version</span>
+  <span class="web-only">Paper version</span>
+</button>
+
+<script>
+  for (const button of document.querySelectorAll('[data-style-toggle]')) {
+    button.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.style === 'paper' ? 'web' : 'paper';
+      root.dataset.style = next;
+      try {
+        localStorage.setItem('site-style', next);
+      } catch {
+        /* storage unavailable: the choice just won't be remembered */
+      }
+    });
+  }
+</script>
+
+<style>
+  .style-toggle {
+    font: inherit;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    color: var(--fg);
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 0 0.55em 0.1em;
+    cursor: pointer;
+  }
+  .style-toggle:hover { border-color: currentColor; }
+  .style-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+</style>

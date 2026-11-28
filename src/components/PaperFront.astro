@@ -1,0 +1,137 @@
+---
+// The front page typeset as a two-column REVTeX preprint.
+// Publications and news come from src/data/; the prose of each section is written here.
+import 'katex/dist/katex.min.css';
+import { profile } from '../data/profile';
+import { publications } from '../data/publications';
+import { news } from '../data/news';
+import { tex, apsAuthors } from '../lib/tex';
+
+const today = new Date();
+const dated = today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const stampDate = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const email = profile.links.find((l) => l.href.startsWith('mailto:'))?.href.slice('mailto:'.length);
+
+// Reference numbers follow the order of publications.ts; the projects page is cited last.
+const refOf = (kind: string) => publications.findIndex((p) => p.kind === kind) + 1;
+const preprint = refOf('preprint');
+const thesis = refOf('thesis');
+const projectsRef = publications.length + 1;
+
+const lbe = tex(
+  String.raw`f_i(\mathbf{x} + \mathbf{c}_i \Delta t,\, t + \Delta t) = f_i(\mathbf{x}, t) + \Omega_i(\mathbf{x}, t)`,
+  true,
+);
+const m = (s: string) => tex(s);
+---
+
+<article class="sheet">
+  <div class="margin-stamp" aria-hidden="true">tensorboy2.github.io &nbsp;[physics.flu-dyn]&nbsp; {stampDate}</div>
+
+  <header class="front">
+    <h1 class="paper-title">A personal homepage, with applications to<br />multiphase flow in porous media</h1>
+    <p class="authors">{profile.name}{email && <sup>*</sup>}</p>
+    <p class="affiliation">
+      PoreLab, Department of Physics, Norwegian University of Science and Technology, <span class="nowrap">NO-7491 Trondheim</span>, Norway
+    </p>
+    <p class="dated">(Dated: {dated})</p>
+  </header>
+
+  <div class="abstract">
+    <p>
+      I am a PhD candidate at PoreLab, NTNU, studying the kinematics of multiphase flow through porous media with
+      computational methods, chiefly the lattice Boltzmann and finite element methods, on high-performance computing
+      resources. Previously, at the University of Oslo, I used deep learning to predict permeability and dispersion
+      tensors of porous media directly from images of their pore structure <a class="cite" href={`#ref-${preprint}`}>[{preprint}]</a>.
+      This document lists my publications, recent events and a few side projects.
+    </p>
+    <p class="keywords">
+      Links: {profile.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}
+    </p>
+  </div>
+
+  <div class="columns">
+    <h2>Introduction</h2>
+    <p>
+      Multiphase flow in porous media, the simultaneous flow of two or more immiscible fluids through the pore space of
+      a solid matrix, underlies processes ranging from groundwater remediation and oil recovery to geological storage of
+      carbon dioxide. How the fluids move and rearrange at the pore scale determines their effective, macroscopic
+      behaviour, yet that motion is difficult to resolve experimentally. Simulations offer a complementary view in which
+      every pore and every interface is accessible.
+    </p>
+    <p>
+      In this document I briefly describe the methods I use (Sec.&nbsp;II), my publications and recent events
+      (Sec.&nbsp;III), and some side projects (Sec.&nbsp;IV).
+    </p>
+
+    <h2>Methods</h2>
+    <p>
+      Much of my work builds on the lattice Boltzmann method, in which the fluid is described by distribution functions{' '}
+      <Fragment set:html={m('f_i(\\mathbf{x}, t)')} /> of particles moving with a discrete set of velocities{' '}
+      <Fragment set:html={m('\\mathbf{c}_i')} />. Each time step streams the distributions to neighbouring lattice
+      sites and relaxes them locally through a collision operator{' '}<Fragment set:html={m('\\Omega_i')} />,
+    </p>
+    <div class="equation">
+      <div class="math" set:html={lbe} />
+      <span class="number">(1)</span>
+    </div>
+    <p class="noindent">
+      Because the update in Eq.&nbsp;(1) is local, the method handles complex pore geometries naturally and scales well on
+      parallel computers. I complement it with finite element methods where a continuum formulation is more convenient.
+    </p>
+
+    <h2>Publications and events</h2>
+    <p>
+      My preprint <a class="cite" href={`#ref-${preprint}`}>[{preprint}]</a> compares convolution- and transformer-based
+      neural networks for predicting the permeability tensor of two-dimensional porous media, and my master&rsquo;s thesis{' '}
+      <a class="cite" href={`#ref-${thesis}`}>[{thesis}]</a> extends this to dispersion. Recent events are listed in
+      Table&nbsp;I.
+    </p>
+    <div class="table">
+      <p class="caption"><span class="label">Table I.</span> Recent events, newest first.</p>
+      <table>
+        <thead><tr><th>Date</th><th>Event</th></tr></thead>
+        <tbody>
+          {news.map((n) => (
+            <tr>
+              <td>{n.date}</td>
+              <td>{n.href ? <a href={n.href}>{n.text}</a> : n.text}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Side projects</h2>
+    <p>
+      I build small machine-learning demos that run entirely in the browser, among them a transformer language model
+      trained from scratch on a laptop CPU, with a hand-written forward pass in JavaScript. These, and some less serious
+      leftovers from earlier versions of this site, are collected in Ref.&nbsp;<a class="cite" href={`#ref-${projectsRef}`}>[{projectsRef}]</a>.
+    </p>
+
+    <h2 class="unnumbered">Acknowledgments</h2>
+    <p class="noindent">
+      The author thanks the reader for their attention. This document was typeset in HTML rather than LaTeX; a
+      conventional version of this page can be selected at the top, and a full <a href="/cv/">CV</a> is available.
+    </p>
+
+    <ol class="references">
+      {publications.map((p, i) => (
+        <li id={`ref-${i + 1}`}>
+          {apsAuthors(p.authors)}, {p.title}, {p.links[0] ? <a href={p.links[0].href}>{p.venue}</a> : p.venue} ({p.year}).
+        </li>
+      ))}
+      <li id={`ref-${projectsRef}`}>
+        S. S. Vargdal, Projects, <a href="/projects/">tensorboy2.github.io/projects</a> (accessed {dated}).
+      </li>
+    </ol>
+
+    {email && (
+      <div class="footnote">
+        <p><sup>*</sup> <a href={`mailto:${email}`}>{email}</a></p>
+      </div>
+    )}
+  </div>
+
+  <p class="page-number">1</p>
+</article>

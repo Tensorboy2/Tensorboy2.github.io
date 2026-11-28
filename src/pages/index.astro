@@ -2,13 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Links from '../components/Links.astro';
 import Citation from '../components/Citation.astro';
+import PaperFront from '../components/PaperFront.astro';
 import { Content as Intro } from '../content/intro.md';
 import { profile } from '../data/profile';
 import { publications } from '../data/publications';
 import { news } from '../data/news';
 ---
 
-<Base>
+<Base bare>
+  <div class="paper-only"><PaperFront /></div>
+
+  <div class="web-only container">
   <section class="intro">
     <h1>{profile.name}</h1>
     <p class="affiliation muted">{profile.position}, {profile.affiliation}</p>
@@ -40,6 +44,7 @@ import { news } from '../data/news';
       }
     </dl>
   </section>
+  </div>
 </Base>
 
 <style>
