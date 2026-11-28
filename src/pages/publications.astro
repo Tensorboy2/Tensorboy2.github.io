@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications } from '../data/publications';
+import { profile } from '../data/profile';
+
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+---
+
+<Base title="Publications">
+  <h1>Publications</h1>
+  {
+    publications.length === 0 ? (
+      <p class="muted">
+        Nothing published yet — this page will fill up during my PhD.
+        {profile.links.scholar && (
+          <>
+            {' '}See also <a href={profile.links.scholar}>Google Scholar</a>.
+          </>
+        )}
+      </p>
+    ) : (
+      years.map((y) => (
+        <section>
+          <h2>{y}</h2>
+          <ol class="pubs">
+            {publications
+              .filter((p) => p.year === y)
+              .map((p) => (
+                <li>
+                  <span class="title">{p.url ? <a href={p.url}>{p.title}</a> : p.title}</span>
+                  <span class="muted">{p.authors}</span>
+                  <span>
+                    <em>{p.venue}</em> <span class="kind">{p.kind}</span>
+                  </span>
+                </li>
+              ))}
+          </ol>
+        </section>
+      ))
+    )
+  }
+</Base>
+
+<style>
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .pubs li { display: flex; flex-direction: column; padding: 0.6rem 0; }
+  .title { font-weight: 600; }
+  .kind {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-left: 0.4rem;
+  }
+</style>

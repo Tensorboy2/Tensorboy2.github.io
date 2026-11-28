@@ -1,0 +1,58 @@
+export interface Project {
+  title: string;
+  description: string;
+  url: string;
+  repo?: string;
+  tags?: string[];
+}
+
+const gh = (name: string) => `https://github.com/Tensorboy2/${name}`;
+const page = (name: string) => `https://tensorboy2.github.io/${name}`;
+
+export const demos: Project[] = [
+  {
+    title: 'Tiny Chat',
+    description: 'A small transformer language model running entirely in the browser — no server, just static weights.',
+    url: page('tiny-chat'),
+    repo: gh('tiny-chat'),
+    tags: ['Transformers', 'In-browser inference'],
+  },
+  {
+    title: 'Face Tracker',
+    description: 'Real-time face detection from the webcam using BlazeFace and TensorFlow.js.',
+    url: page('face-tracker'),
+    repo: gh('face-tracker'),
+    tags: ['Computer vision', 'TensorFlow.js'],
+  },
+  {
+    title: 'Number Predictor',
+    description: 'Pick digits and watch an RNN, GRU, or LSTM learn to predict your next choice, trained live in the browser.',
+    url: page('number_predictor'),
+    repo: gh('number_predictor'),
+    tags: ['Recurrent networks', 'Online learning'],
+  },
+];
+
+export const fun: Project[] = [
+  {
+    title: 'Museum CV',
+    description: 'My CV as a walkable 3D gallery, built with three.js.',
+    url: page('home'),
+    repo: gh('home'),
+  },
+  {
+    title: 'Dino Game',
+    description: 'A small browser game.',
+    url: page('dino-game'),
+  },
+  {
+    title: 'Prank',
+    description: 'You have been warned.',
+    url: 'https://youtu.be/xvFZjo5PgG0',
+  },
+  {
+    title: 'Mystery video',
+    description: 'Formerly hidden behind the old homepage title.',
+    url: 'https://youtu.be/jVhlJNJopOQ',
+  },
+];

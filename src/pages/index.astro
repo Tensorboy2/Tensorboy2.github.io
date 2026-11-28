@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Links from '../components/Links.astro';
+import Entries from '../components/Entries.astro';
+import { profile } from '../data/profile';
+import { education, research } from '../data/cv';
+import { publications } from '../data/publications';
+import { demos } from '../data/projects';
+
+const subtitle = [profile.position, profile.affiliation].filter(Boolean).join(' · ');
+---
+
+<Base>
+  <section class="intro">
+    <h1>{profile.name}</h1>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+    {profile.bio.map((p) => <p>{p}</p>)}
+    <ul class="tag-list" aria-label="Research interests">
+      {profile.interests.map((i) => <li>{i}</li>)}
+    </ul>
+    <Links />
+  </section>
+
+  {
+    publications.length > 0 && (
+      <section>
+        <h2>Recent publications</h2>
+        <ul class="plain">
+          {publications.slice(0, 3).map((p) => (
+            <li>
+              {p.url ? <a href={p.url}>{p.title}</a> : p.title}
+              <span class="muted"> — {p.venue}, {p.year}</span>
+            </li>
+          ))}
+        </ul>
+        <p><a href="/publications/">All publications →</a></p>
+      </section>
+    )
+  }
+
+  <section>
+    <h2>Education</h2>
+    <Entries items={education} />
+  </section>
+
+  <section>
+    <h2>Research experience</h2>
+    <Entries items={research} />
+    <p><a href="/cv/">Full CV →</a></p>
+  </section>
+
+  <section>
+    <h2>Selected projects</h2>
+    <ul class="plain">
+      {demos.map((d) => (
+        <li>
+          <a href={d.url}>{d.title}</a>
+          <span class="muted"> — {d.description}</span>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/projects/">All projects →</a></p>
+  </section>
+</Base>
+
+<style>
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 1.25rem;
+  }
+  .intro > p:not(.subtitle) { max-width: 38rem; }
+  .intro .tag-list { margin-top: 1.25rem; }
+  .plain { padding-left: 1.1rem; }
+  .plain li { margin-bottom: 0.5rem; }
+</style>

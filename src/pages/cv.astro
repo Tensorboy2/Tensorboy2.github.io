@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Entries from '../components/Entries.astro';
+import Links from '../components/Links.astro';
+import { profile } from '../data/profile';
+import { education, research, industry, skills } from '../data/cv';
+---
+
+<Base title="CV" description={`Curriculum vitae of ${profile.name}`}>
+  <h1>Curriculum Vitae</h1>
+  <Links />
+
+  <h2>Education</h2>
+  <Entries items={education} />
+
+  <h2>Research experience</h2>
+  <Entries items={research} />
+
+  <h2>Other experience</h2>
+  <Entries items={industry} />
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    {
+      skills.map((s) => (
+        <>
+          <dt>{s.group}</dt>
+          <dd>{s.items.join(', ')}</dd>
+        </>
+      ))
+    }
+  </dl>
+</Base>
+
+<style>
+  .skills {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1.5rem;
+    margin: 0;
+  }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  @media (max-width: 34rem) {
+    .skills { grid-template-columns: 1fr; }
+    dd { margin-bottom: 0.5rem; }
+  }
+  @media print {
+    :global(.site-header nav), :global(footer) { display: none; }
+    :global(body) { font-size: 10.5pt; background: #fff; color: #000; }
+    h2 { margin-top: 1.25rem; }
+  }
+</style>

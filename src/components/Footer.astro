@@ -1,0 +1,18 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="container">
+  <p class="muted">© {year} {profile.name}</p>
+</footer>
+
+<style>
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+  }
+</style>

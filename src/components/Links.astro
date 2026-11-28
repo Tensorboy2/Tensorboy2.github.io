@@ -1,0 +1,28 @@
+---
+import { profile } from '../data/profile';
+
+const { email, github, scholar, orcid, linkedin } = profile.links;
+const links = [
+  email && { label: 'Email', href: `mailto:${email}` },
+  github && { label: 'GitHub', href: github },
+  scholar && { label: 'Google Scholar', href: scholar },
+  orcid && { label: 'ORCID', href: orcid },
+  linkedin && { label: 'LinkedIn', href: linkedin },
+  profile.cvPdf && { label: 'CV (PDF)', href: profile.cvPdf },
+].filter((l): l is { label: string; href: string } => Boolean(l));
+---
+
+<ul class="links">
+  {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+</ul>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+  }
+</style>

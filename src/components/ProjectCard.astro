@@ -1,0 +1,27 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { title, description, url, repo, tags } = Astro.props.project;
+---
+
+<article class="card">
+  <h3><a href={url}>{title}</a></h3>
+  <p>{description}</p>
+  <div class="meta">
+    {tags && <ul class="tag-list">{tags.map((t) => <li>{t}</li>)}</ul>}
+    {repo && <a class="repo" href={repo}>Source</a>}
+  </div>
+</article>
+
+<style>
+  .card {
+    padding: 1rem 0 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .card:last-child { border-bottom: 0; }
+  h3 a { color: var(--fg); text-decoration: none; }
+  h3 a:hover { color: var(--accent); }
+  p { margin: 0.3rem 0 0.6rem; color: var(--muted); font-size: 0.97rem; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+  .repo { font-size: 0.875rem; }
+</style>

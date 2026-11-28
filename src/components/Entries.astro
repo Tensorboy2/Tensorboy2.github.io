@@ -1,0 +1,20 @@
+---
+import type { Entry } from '../data/cv';
+interface Props { items: Entry[] }
+const { items } = Astro.props;
+---
+
+<ul class="entries">
+  {
+    items.map((e) => (
+      <li>
+        <div>
+          <h3>{e.title}</h3>
+          <span class="org">{e.org}</span>
+        </div>
+        <span class="period">{e.period}</span>
+        {e.details && <p class="details">{e.details}</p>}
+      </li>
+    ))
+  }
+</ul>
