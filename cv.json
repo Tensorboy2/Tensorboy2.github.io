@@ -1,0 +1,128 @@
+{
+  "name": "Sigurd Sønvisen Vargdal",
+  "position": "PhD candidate in physics",
+  "affiliation": "PoreLab, NTNU",
+  "education": [
+    {
+      "title": "PhD, Physics",
+      "org": "PoreLab, Norwegian University of Science and Technology (NTNU)",
+      "period": "2026 – present",
+      "details": "Kinematics of multiphase flow in porous media with lattice Boltzmann and finite element methods."
+    },
+    {
+      "title": "MSc, Computational Science: Physics",
+      "org": "University of Oslo",
+      "period": "2024 – 2026",
+      "details": "Thesis: Predicting transport properties of porous media using neural networks. Supervised by E. Flekkøy, G. Linga, P. Reis and H. A. Sveinsson."
+    },
+    {
+      "title": "Theoretical Physics (MSc programme, not completed)",
+      "org": "Uppsala University",
+      "period": "2023 – 2024"
+    },
+    {
+      "title": "BSc, Physics",
+      "org": "University of Oslo",
+      "period": "2020 – 2023"
+    }
+  ],
+  "research": [
+    {
+      "title": "Summer Research Assistant",
+      "org": "Institute for Energy Technology (IFE)",
+      "period": "2025",
+      "details": "Machine learning on satellite data."
+    },
+    {
+      "title": "Summer Research Assistant",
+      "org": "University of Oslo",
+      "period": "2023",
+      "details": "Experimental research on porous media."
+    }
+  ],
+  "industry": [
+    {
+      "title": "Summer Full-Stack Developer",
+      "org": "Norwegian Tax Administration (Skatteetaten)",
+      "period": "2024",
+      "details": "Frontend development in React and TypeScript; backend in Java."
+    },
+    {
+      "title": "Landscape Gardener",
+      "org": "Tangen Uteanlegg AS",
+      "period": "2020 – 2022"
+    },
+    {
+      "title": "Vehicle Preparation",
+      "org": "Sulland Mo",
+      "period": "2019 – 2020"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "C/C++",
+        "TypeScript/JavaScript",
+        "Java"
+      ]
+    },
+    {
+      "group": "Scientific computing",
+      "items": [
+        "PyTorch",
+        "OpenMP",
+        "MPI"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Git",
+        "Docker",
+        "React"
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "authors": [
+        "S. S. Vargdal"
+      ],
+      "title": "Predicting transport properties of porous media using neural networks",
+      "venue": "Master’s thesis, University of Oslo",
+      "year": 2026,
+      "kind": "thesis",
+      "note": "Supervised by E. Flekkøy, G. Linga, P. Reis and H. A. Sveinsson.",
+      "links": [
+        {
+          "label": "Record",
+          "href": "https://nva.sikt.no/registration/019fdb82a8cc-9d1e3a09-11cf-4ea4-8f96-6d50f905f73c"
+        }
+      ]
+    },
+    {
+      "authors": [
+        "S. Vargdal",
+        "P. Reis",
+        "H. A. Sveinsson",
+        "G. Linga"
+      ],
+      "title": "Neural networks for predicting permeability tensors of 2D porous media: comparison of convolution- and transformer-based architectures",
+      "venue": "arXiv:2512.01517 [physics.flu-dyn]",
+      "year": 2025,
+      "kind": "preprint",
+      "links": [
+        {
+          "label": "arXiv",
+          "href": "https://arxiv.org/abs/2512.01517"
+        },
+        {
+          "label": "PDF",
+          "href": "https://arxiv.org/pdf/2512.01517"
+        }
+      ]
+    }
+  ]
+}
