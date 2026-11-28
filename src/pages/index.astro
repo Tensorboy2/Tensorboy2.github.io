@@ -1,76 +1,63 @@
 ---
 import Base from '../layouts/Base.astro';
 import Links from '../components/Links.astro';
-import Entries from '../components/Entries.astro';
+import Citation from '../components/Citation.astro';
+import { Content as Intro } from '../content/intro.md';
 import { profile } from '../data/profile';
-import { education, research } from '../data/cv';
 import { publications } from '../data/publications';
-import { demos } from '../data/projects';
-
-const subtitle = [profile.position, profile.affiliation].filter(Boolean).join(' · ');
+import { news } from '../data/news';
 ---
 
 <Base>
   <section class="intro">
     <h1>{profile.name}</h1>
-    {subtitle && <p class="subtitle">{subtitle}</p>}
-    {profile.bio.map((p) => <p>{p}</p>)}
-    <ul class="tag-list" aria-label="Research interests">
-      {profile.interests.map((i) => <li>{i}</li>)}
-    </ul>
+    <p class="affiliation muted">{profile.position}, {profile.affiliation}</p>
     <Links />
+    <div class="prose"><Intro /></div>
   </section>
 
   {
     publications.length > 0 && (
       <section>
-        <h2>Recent publications</h2>
-        <ul class="plain">
-          {publications.slice(0, 3).map((p) => (
-            <li>
-              {p.url ? <a href={p.url}>{p.title}</a> : p.title}
-              <span class="muted"> — {p.venue}, {p.year}</span>
-            </li>
-          ))}
-        </ul>
-        <p><a href="/publications/">All publications →</a></p>
+        <h2>Publications</h2>
+        <ol class="pubs">
+          {publications.map((p) => <Citation pub={p} />)}
+        </ol>
       </section>
     )
   }
 
   <section>
-    <h2>Education</h2>
-    <Entries items={education} />
-  </section>
-
-  <section>
-    <h2>Research experience</h2>
-    <Entries items={research} />
-    <p><a href="/cv/">Full CV →</a></p>
-  </section>
-
-  <section>
-    <h2>Selected projects</h2>
-    <ul class="plain">
-      {demos.map((d) => (
-        <li>
-          <a href={d.url}>{d.title}</a>
-          <span class="muted"> — {d.description}</span>
-        </li>
-      ))}
-    </ul>
-    <p><a href="/projects/">All projects →</a></p>
+    <h2>News</h2>
+    <dl class="news">
+      {
+        news.map((n) => (
+          <>
+            <dt>{n.date}</dt>
+            <dd>{n.href ? <a href={n.href}>{n.text}</a> : n.text}</dd>
+          </>
+        ))
+      }
+    </dl>
   </section>
 </Base>
 
 <style>
-  .subtitle {
-    color: var(--muted);
-    font-size: 1.05rem;
-    margin-bottom: 1.25rem;
+  .affiliation { margin: 0; }
+  .prose { margin-top: 1.75rem; }
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .news {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.45rem 1rem;
+    margin: 0;
   }
-  .intro > p:not(.subtitle) { max-width: 38rem; }
-  .intro .tag-list { margin-top: 1.25rem; }
-  .plain { padding-left: 1.1rem; }
-  .plain li { margin-bottom: 0.5rem; }
+  .news dt { color: var(--muted); font-variant-numeric: oldstyle-nums; }
+  .news dd { margin: 0; }
+  .news a { color: inherit; text-decoration-color: var(--rule); }
+  .news a:hover { text-decoration-color: currentColor; }
+  @media (max-width: 34rem) {
+    .news { grid-template-columns: 1fr; gap: 0; }
+    .news dd { margin-bottom: 0.6rem; }
+  }
 </style>

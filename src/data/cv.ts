@@ -6,12 +6,18 @@ export interface Entry {
 }
 
 export const education: Entry[] = [
-  // TODO: add the PhD here, e.g.
-  // { title: 'PhD in Physics', org: 'NTNU', period: '2026 – present' },
+  {
+    title: 'PhD, Physics',
+    org: 'PoreLab, Norwegian University of Science and Technology (NTNU)',
+    period: '2026 – present',
+    details: 'Kinematics of multiphase flow in porous media with lattice Boltzmann and finite element methods.',
+  },
   {
     title: 'MSc, Computational Science: Physics',
     org: 'University of Oslo',
-    period: '2024 – present', // TODO: set end year when completed
+    period: '2024 – 2026',
+    details:
+      'Thesis: Predicting transport properties of porous media using neural networks. Supervised by E. Flekkøy, G. Linga, P. Reis and H. A. Sveinsson.',
   },
   {
     title: 'Theoretical Physics (MSc programme, not completed)',

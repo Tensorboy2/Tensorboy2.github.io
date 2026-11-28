@@ -6,8 +6,8 @@ import { profile } from '../data/profile';
 import { education, research, industry, skills } from '../data/cv';
 ---
 
-<Base title="CV" description={`Curriculum vitae of ${profile.name}`}>
-  <h1>Curriculum Vitae</h1>
+<Base title="CV" description={`Curriculum vitae of ${profile.name}.`}>
+  <h1>Curriculum vitae</h1>
   <Links />
 
   <h2>Education</h2>
@@ -33,21 +33,17 @@ import { education, research, industry, skills } from '../data/cv';
 </Base>
 
 <style>
-  .skills {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 0.4rem 1.5rem;
-    margin: 0;
-  }
-  dt { font-weight: 600; }
+  .skills { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1.5rem; margin: 0; }
+  dt { color: var(--muted); }
   dd { margin: 0; }
   @media (max-width: 34rem) {
-    .skills { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 0; }
     dd { margin-bottom: 0.5rem; }
   }
   @media print {
     :global(.site-header nav), :global(footer) { display: none; }
     :global(body) { font-size: 10.5pt; background: #fff; color: #000; }
-    h2 { margin-top: 1.25rem; }
+    :global(a) { color: inherit; text-decoration: none; }
+    h2 { margin-top: 1.2rem; }
   }
 </style>

@@ -4,14 +4,18 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { demos, fun } from '../data/projects';
 ---
 
-<Base title="Projects" description="Interactive machine-learning demos and side projects.">
+<Base title="Projects" description="Machine-learning demos and side projects that run in the browser.">
   <h1>Projects</h1>
-  <p class="muted">Small things I have built, most of them running entirely in the browser.</p>
+  <p>Small things I have built on the side. Most of them run entirely in your browser.</p>
 
   <h2>Machine-learning demos</h2>
-  {demos.map((p) => <ProjectCard project={p} />)}
+  <ul class="projects">{demos.map((p) => <ProjectCard project={p} />)}</ul>
 
   <h2>Just for fun</h2>
   <p class="muted">Leftovers from earlier versions of this site. Proceed with good humour.</p>
-  {fun.map((p) => <ProjectCard project={p} />)}
+  <ul class="projects">{fun.map((p) => <ProjectCard project={p} />)}</ul>
 </Base>
+
+<style>
+  .projects { list-style: none; padding: 0; margin: 0; }
+</style>

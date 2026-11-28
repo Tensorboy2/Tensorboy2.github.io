@@ -12,7 +12,7 @@ const page = (name: string) => `https://tensorboy2.github.io/${name}`;
 export const demos: Project[] = [
   {
     title: 'Tiny Chat',
-    description: 'A small transformer language model running entirely in the browser — no server, just static weights.',
+    description: 'A small transformer I trained from scratch on children’s stories, running in the browser with a hand-written forward pass.',
     url: page('tiny-chat'),
     repo: gh('tiny-chat'),
     tags: ['Transformers', 'In-browser inference'],

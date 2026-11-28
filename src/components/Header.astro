@@ -3,16 +3,18 @@ import { profile } from '../data/profile';
 
 const nav = [
   { href: '/', label: 'About' },
-  { href: '/cv/', label: 'CV' },
   { href: '/publications/', label: 'Publications' },
+  { href: '/cv/', label: 'CV' },
   { href: '/projects/', label: 'Projects' },
 ];
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isHome = path === '/';
 ---
 
 <header class="container site-header">
-  <a class="site-name" href="/">{profile.name}</a>
+  {/* The front page already has the name as its title. */}
+  {isHome ? <span /> : <a class="site-name" href="/">{profile.name}</a>}
   <nav aria-label="Main">
     <ul>
       {
@@ -34,35 +36,18 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    padding-top: 1.75rem;
-    padding-bottom: 2.5rem;
+    gap: 0.25rem 1.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
   }
-  .site-name {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: var(--fg);
-    text-decoration: none;
-  }
-  ul {
-    display: flex;
-    gap: 1.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
+  .site-name { color: var(--fg); text-decoration: none; }
+  ul { display: flex; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
   nav a {
     color: var(--muted);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
   }
   nav a:hover,
-  nav a[aria-current='page'] {
-    color: var(--fg);
-  }
-  nav a[aria-current='page'] {
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
-  }
+  nav a[aria-current='page'] { color: var(--fg); }
 </style>

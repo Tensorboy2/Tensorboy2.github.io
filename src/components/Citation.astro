@@ -1,0 +1,33 @@
+---
+import { SELF, type Publication } from '../data/publications';
+interface Props { pub: Publication }
+const { authors, title, venue, year, kind, links, note } = Astro.props.pub;
+const KIND: Record<Publication['kind'], string> = {
+  article: 'Article', preprint: 'Preprint', thesis: 'Thesis', talk: 'Talk', poster: 'Poster',
+};
+---
+
+<li class="citation">
+  <span class="title">{title}</span>
+  <span class="authors">
+    {authors.map((a, i) => (
+      <>
+        {a.includes(SELF) ? <strong>{a}</strong> : a}
+        {i < authors.length - 1 ? ', ' : '.'}
+      </>
+    ))}
+  </span>
+  <span class="venue muted">
+    <span class="sc">{KIND[kind]}</span> · {venue}, {year}.
+    {links.map((l) => <> <a href={l.href}>{l.label}</a></>)}
+  </span>
+  {note && <span class="note muted">{note}</span>}
+</li>
+
+<style>
+  .citation { display: flex; flex-direction: column; padding: 0.55rem 0; }
+  .title { font-weight: 600; }
+  .authors strong { font-weight: 600; }
+  .venue, .note { font-size: 0.95em; }
+  .venue a { margin-left: 0.15em; }
+</style>
