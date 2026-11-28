@@ -36,7 +36,7 @@ export const demos: Project[] = [
 export const fun: Project[] = [
   {
     title: 'Museum CV',
-    description: 'My CV as a walkable 3D gallery, built with three.js.',
+    description: 'A walkable 3D gallery of my work, with a live lattice Boltzmann simulation of flow through a porous medium. You can jump on the bench.',
     url: page('home'),
     repo: gh('home'),
   },
