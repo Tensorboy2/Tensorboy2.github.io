@@ -25,5 +25,5 @@ npm run build    # type-checks, then builds to dist/
 
 ## Deployment
 
-Pushing to `master` runs `.github/workflows/deploy.yml`, which builds and publishes the site.
-Repo settings → Pages → Source must be set to **GitHub Actions**.
+Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes
+`dist/` to the `gh-pages` branch that GitHub Pages serves. No manual deploy step is needed.
